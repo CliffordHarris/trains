@@ -9,8 +9,9 @@ import { Water } from './components/Water'
 import { Track } from './components/Track'
 import { Train } from './components/Train'
 import { Puffs } from './components/Puffs'
+import { Sparks } from './components/Sparks'
 import { Station } from './components/Station'
-import { City } from './components/City'
+import { CAMP, City } from './components/City'
 import { Trees } from './components/Trees'
 import { Traffic } from './components/Traffic'
 import { People } from './components/People'
@@ -26,7 +27,7 @@ import { tunnels } from './world/layout'
 import { audioFrame } from './audio'
 
 // handy for poking at the scene from the browser console
-Object.assign(window, { scene: { env, train, hero, tunnels, store: useStore } })
+Object.assign(window, { scene: { env, train, hero, tunnels, CAMP, store: useStore } })
 
 /** Keeps the lens focused on whatever the camera is following; the scenery beyond softens a little. */
 function Focus() {
@@ -139,6 +140,7 @@ export default function App() {
         <Track />
         <Train />
         <Puffs />
+        <Sparks />
         <Station />
         <City />
         <Trees />

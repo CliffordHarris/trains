@@ -24,6 +24,7 @@ The train is the one thing in the scene still modelled in code, so that its part
 
 - spoked driving wheels with coupling rods, connecting rods, crossheads and piston rods that move with the wheels
 - exhaust that beats four times per wheel turn, drain-cock steam when pulling away, steam from the whistle and safety valves
+- glowing cinders from the chimney when the engine works hard (best after dark), and sparks off the driving wheels when it brakes for the station
 - a headlamp with a visible beam (automatic at dusk and in tunnels, or always on), buffer lamps, firebox glow, lit coach windows and lanterns at night
 - coach doors that slide open on the platform side during the station stop
 - a whistle that sounds by itself before tunnels and level crossings and on departure
@@ -67,7 +68,7 @@ URL parameters set the starting state, for example `/?time=21&weather=rain&cam=w
 ## What else is in the scene
 
 - **Station**: platform with canopy, clock tower (the hands show scene time), plaza, fountain and kiosk.
-- **City**: office blocks, shops and houses whose rooms light up at night, street lamps, a park, a farm, a campsite and a windmill.
+- **City**: office blocks, shops and houses whose rooms light up at night, street lamps, a park, a farm, a campsite with a lit fire and a windmill.
 - **Traffic**: cars, vans, a fire engine and friends on two road loops; barriers close when the train approaches.
 - **People**: walkers, people waiting on the platform, strollers by the pond. Umbrellas come out in the rain.
 - **Main character**: the traveller with the yellow marker waits on the platform, boards the open car, rides a lap, gets off and strolls round the plaza before the next train.
@@ -84,6 +85,7 @@ URL parameters set the starting state, for example `/?time=21&weather=rain&cam=w
 | `three`, `@react-three/fiber` | rendering |
 | `@react-three/drei` | orbit controls, HDRI environment, frame-rate monitor |
 | `@react-three/postprocessing`, `postprocessing` | ambient occlusion (N8AO), depth of field focused on the train, bloom, vignette, filmic tone mapping, SMAA |
+| `three.quarks` | particle effects: chimney cinders, brake sparks, the campfire's flames and smoke |
 | `three-custom-shader-material` | wind sway and view-clearing on trees, lit rooms in building windows |
 | `@pmndrs/assets` | the HDRI the paint, brass and glass reflect |
 | `zustand` | the settings the control panel changes |

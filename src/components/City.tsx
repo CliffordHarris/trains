@@ -2,7 +2,7 @@ import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import CSM from 'three-custom-shader-material/vanilla'
-import { CROSS_X, FARM, POND, STREETS, TRACK_Z, WINDMILL, groundHeight, loopA, loopB, trackDistance } from '../world/layout'
+import { CITY, CROSS_X, FARM, POND, STREETS, TRACK_Z, WINDMILL, groundHeight, inRect, loopA, loopB, track, trackDistance } from '../world/layout'
 import { Batch, StaticSet, frameAt, roofGeo, sweep } from '../world/builders'
 import { instances, matrixAt, model, place, type ModelName, type Part } from '../world/assets'
 import { mulberry32 } from '../world/noise'
@@ -64,6 +64,9 @@ function buildingMaterial(p: Part, floor: number) {
     `,
   }) as unknown as THREE.MeshStandardMaterial
 }
+
+const _camp = new THREE.Vector3()
+const _camp2 = new THREE.Vector3()
 
 interface Lot {
   x: number
@@ -261,12 +264,14 @@ function build() {
     // find a level clearing for the camp
     let camp: [number, number] | null = null
     for (const [cx, cz] of [[-28, -44], [-30, 20], [130, 30], [-25, 130], [140, -40], [-120, 60], [60, 140]]) {
-      for (let k = 0; k < 40 && !camp; k++) {
-        const x = cx + (rnd() - 0.5) * 30
-        const z = cz + (rnd() - 0.5) * 30
+      for (let k = 0; k < 120 && !camp; k++) {
+        const x = cx + (rnd() - 0.5) * 70
+        const z = cz + (rnd() - 0.5) * 70
         const h = groundHeight(x, z)
         const slope = Math.abs(groundHeight(x + 3, z) - groundHeight(x - 3, z)) + Math.abs(groundHeight(x, z + 3) - groundHeight(x, z - 3))
-        if (h > 0.7 && h < 4 && slope < 0.5 && trackDistance(x, z) > 12 && trackDistance(x, z) < 40) camp = [x, z]
+        // near enough to the line to be seen from the train (trackDistance only measures close to it)
+        const d = _camp.set(x, 0, z).distanceTo(track.at(track.nearestS(x, z), _camp2).setY(0))
+        if (h > 0.5 && h < 5 && slope < 0.7 && d > 13 && d < 34 && !inRect(x, z, CITY, 8)) camp = [x, z]
       }
     }
     if (camp) {
@@ -275,7 +280,7 @@ function build() {
       props.add(place(model('tent', { height: 2.0 }), x - 2.4, g, z + 0.6, 0.5), place(model('tent', { height: 1.8 }), x + 1.2, g, z + 2.6, -0.9))
       props.add(place(model('campfire', { width: 1.5 }), x, g, z))
       props.add(place(model('log', { length: 2.0 }), x + 0.4, g, z - 1.9, 0.2), place(model('log', { length: 1.8 }), x + 2.0, g, z - 0.2, 1.4))
-      set.lampBulb(x, g + 0.4, z, g, 0.28, 6)
+      set.lampBulb(x, g + 0.3, z, g, 0.1, 6)
       CAMP.x = x
       CAMP.z = z
       CAMP.found = true
